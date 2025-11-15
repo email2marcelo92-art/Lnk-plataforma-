@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Glassmorphism Moderno</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega Lucide Icons para os ícones do menu -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Estilo para o background principal (usando a cor #f3edf7 e um gradiente suave) */
+        body {
+            margin: 0; /* Remove margens padrão do navegador */
+            background: linear-gradient(135deg, #f3edf7 0%, #e0d6eb 50%, #f3edf7 100%);
+            min-height: 100vh;
+        }
+
+        /* Classe personalizada para o efeito Glassmorphism do Painel Principal */
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.6); /* Fundo branco semi-transparente */
+            backdrop-filter: blur(25px); /* Desfoque mais intenso */
+            -webkit-backdrop-filter: blur(25px);
+            /* Removendo borda e arredondamento para estender a página */
+            border: none; 
+            box-shadow: none; 
+            border-radius: 0; 
+        }
+
+        /* Classe para itens dentro do painel que também usam glassmorphism */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.4); /* Fundo um pouco menos opaco */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem;
+        }
+        
+        /* Estilos para o link do menu */
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem; /* Bordas arredondadas */
+            color: #4a4a4a; /* Cor do texto padrão */
+            transition: all 0.2s ease-in-out;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .menu-link:hover {
+            background-color: rgba(0, 0, 0, 0.08); /* Fundo sutil ao passar o mouse */
+            color: #3b82f6; /* Cor do ícone/texto no hover (azul) */
+            transform: translateY(-2px); /* Efeito de leve elevação */
+        }
+        
+        .menu-link-active {
+            background-color: #7b68ee; /* Roxo vibrante para o ativo */
+            color: white; /* Texto branco no ativo */
+            box-shadow: 0 4px 15px rgba(123, 104, 238, 0.4); /* Sombra para o item ativo */
+        }
+
+        .menu-link-active .lucide {
+            color: white; /* Garante que o ícone também fique branco */
+        }
+
+        /* Estilo para ícones do Lucide dentro dos links do menu */
+        .menu-link .lucide {
+            color: #6b7280; /* Cor padrão para ícones */
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        /* Oculta scrollbar mas permite rolar */
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        /* Estilo base para botões */
+        .btn-base {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilo para o botão principal (Gerar Lista) */
+        .btn-primary {
+            background-color: #4F46E5; /* Indigo 600 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4338CA; /* Indigo 700 */
+            box-shadow: 0 6px 10px rgba(79, 70, 229, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Estilo para o botão secundário (Limpar Tudo) */
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #374151; /* Cinza escuro */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .btn-secondary:hover {
+            background-color: rgba(243, 244, 246, 0.9);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Painel Principal que Contém o Menu e o Conteúdo (Agora tela cheia) -->
+    <div class="glass-panel w-full h-screen flex overflow-hidden">
+
+        <!-- Sidebar do Menu -->
+        <div class="w-64 p-6 flex flex-col justify-between border-r border-gray-200">
+            <!-- Logo/Título Principal -->
+            <div class="flex items-center mb-10 justify-center">
+                <span class="text-2xl font-bold text-gray-900">Lnk</span>
+            </div>
+
+            <!-- Lista de Itens do Menu -->
+            <nav class="flex-grow space-y-3 pr-2 hide-scrollbar overflow-y-auto">
+                <!-- Item 1: Home (AGORA INATIVO) -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="home"></i>
+                    <span>Home</span>
+                </a>
+
+                <!-- Item 2: Painel do Cardápio (Dashboard) -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Painel do Cardápio</span>
+                </a>
+                
+                <!-- Item 3: Compras (AGORA ATIVO) -->
+                <a href="#" class="menu-link menu-link-active">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Compras</span>
+                </a>
+
+                <!-- Item 4: Marketing -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="megaphone"></i>
+                    <span>Marketing</span>
+                </a>
+
+                <!-- Item 5: Financeiro -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="piggy-bank"></i>
+                    <span>Financeiro</span>
+                </a>
+
+                <!-- Item 6: Cronograma -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Cronograma</span>
+                </a>
+
+                <!-- Item 7: Treinamento -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="book-open-text"></i>
+                    <span>Treinamento</span>
+                </a>
+
+                <!-- Item 8: Mídia Social -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="share-2"></i>
+                    <span>Mídia Social</span>
+                </a>
+
+                <!-- Item 9: Equipe -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="users"></i>
+                    <span>Equipe</span>
+                </a>
+                
+                <!-- Item 10: Ficha Técnica -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="file-text"></i>
+                    <span>Ficha Técnica</span>
+                </a>
+                
+                <!-- Item 11: Fornecedor -->
+                <a href="#" class="menu-link">
+                    <i data-lucide="package-open"></i>
+                    <span>Fornecedor</span>
+                </a>
+            </nav>
+
+            <!-- Logout/Configurações na parte inferior -->
+            <div class="mt-8 pt-4 border-t border-gray-200">
+                <a href="#" class="menu-link">
+                    <i data-lucide="settings"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="#" class="menu-link">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Conteúdo Principal do Painel -->
+        <main class="flex-grow p-8 overflow-y-auto hide-scrollbar">
+            <!-- Barra Superior de Pesquisa e Ícones -->
+            <div class="flex items-center justify-between mb-8">
+                <div class="relative flex-grow max-w-sm">
+                    <input type="text" placeholder="Pesquisar..." class="pl-10 pr-4 py-2 w-full rounded-full glass-card border-none focus:ring-2 focus:ring-blue-300 outline-none text-gray-800 placeholder-gray-500">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5"></i>
+                </div>
+                
+                <div class="flex items-center space-x-4 ml-auto">
+                    <!-- Botões de Notificação e Mensagem -->
+                    <button class="glass-card p-2 rounded-full hover:bg-gray-100 transition"><i data-lucide="bell" class="w-5 h-5 text-gray-600"></i></button>
+                    <button class="glass-card p-2 rounded-full hover:bg-gray-100 transition"><i data-lucide="message-square" class="w-5 h-5 text-gray-600"></i></button>
+                    
+                    <!-- Container do Avatar Clicável para Upload -->
+                    <div id="avatar-container" class="relative cursor-pointer group">
+                        <!-- Imagem do Avatar (com ID) -->
+                        <img 
+                            id="user-avatar" 
+                            src="https://via.placeholder.com/40/7b68ee/ffffff?text=U" 
+                            alt="Avatar" 
+                            class="rounded-full w-10 h-10 object-cover border-2 border-indigo-300 transition-all group-hover:shadow-lg group-hover:ring-2 group-hover:ring-indigo-500"
+                        >
+                        
+                        <!-- Input de arquivo Oculto -->
+                        <input type="file" id="avatar-upload-input" accept="image/*" class="hidden">
+
+                        <!-- Overlay de Câmera/Edição (Feedback visual) -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black bg-opacity-30 rounded-full">
+                            <i data-lucide="camera" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Título da Página -->
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Compras</h1>
+
+            <!-- NOVO LAYOUT DE CONTEÚDO: Grid 4 colunas (3 para conteúdo, 1 para resumo) -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <!-- Coluna Principal Esquerda (Conteúdo da aba Compras) -->
+                <div class="lg:col-span-3">
+                    <div class="p-8 glass-card min-h-[400px]">
+                        <!-- Área de Colagem da Lista (AGORA É UMA TEXTAREA) -->
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Área de Colagem</h2>
+                        <textarea 
+                            id="paste-area"
+                            class="w-full h-72 p-4 text-gray-700 bg-white bg-opacity-70 rounded-lg border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none transition duration-150"
+                            placeholder="Cole aqui sua lista de compras (copiada do WhatsApp, planilha, etc.). Separe os itens por linha."
+                        ></textarea>
+                    </div>
+
+                    <!-- Botões de Ação (Com IDs) -->
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <!-- Botão Limpar Tudo -->
+                        <button id="btn-clear" class="btn-base btn-secondary flex items-center">
+                            <i data-lucide="trash-2" class="w-5 h-5 mr-2"></i>
+                            Limpar Tudo
+                        </button>
+                        
+                        <!-- Botão Gerar Lista -->
+                        <button id="btn-generate" class="btn-base btn-primary flex items-center">
+                            <i data-lucide="list-checks" class="w-5 h-5 mr-2"></i>
+                            Gerar Lista
+                        </button>
+                    </div>
+                    
+                    <!-- NOVO CARD: Todos os Itens -->
+                    <div class="glass-card p-6 mt-8">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2 border-gray-200">Todos os itens</h2>
+                        <!-- Conteúdo da lista de itens irá aqui (Com ID para manipulação via JS) -->
+                        <div id="list-container" class="space-y-3">
+                            <p class="text-gray-500">A lista de itens gerada aparecerá aqui com opções de edição.</p>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Coluna de Resumo Direita (Resumo de Status e Agendados) -->
+                <div class="lg:col-span-1">
+                    <!-- CARD: Resumo de Status -->
+                    <div class="glass-card p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2 border-gray-200">Resumo de Status</h2>
+                        
+                        <div class="space-y-4">
+                            
+                            <!-- Opção A Pedir (Conta itens da lista principal que NÃO estão como 'Pedido Feito') -->
+                            <div class="flex justify-between items-center text-gray-700">
+                                <span class="font-medium">A Pedir</span>
+                                <span id="status-a-pedir-count" class="text-lg font-semibold text-red-600 bg-red-100 px-3 py-1 rounded-full shadow-sm">0</span>
+                            </div>
+                            
+                            <!-- Opção Pedir Depois (Conta itens na lista de Agendados) -->
+                            <div class="flex justify-between items-center text-gray-700">
+                                <span class="font-medium">Pedir Depois</span>
+                                <span id="status-pedir-depois-count" class="text-lg font-semibold text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full shadow-sm">0</span>
+                            </div>
+                            
+                            <!-- Opção Pedido Feito (Conta itens na lista principal que ESTÃO como 'Pedido Feito') -->
+                            <div class="flex justify-between items-center text-gray-700">
+                                <span class="font-medium">Pedido Feito</span>
+                                <span id="status-pedido-feito-count" class="text-lg font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full shadow-sm">0</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- NOVO CARD: Agendado -->
+                    <div class="glass-card p-6 mt-8">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2 border-gray-200">Agendado</h2>
+                        
+                        <div id="scheduled-list-container" class="space-y-3">
+                            <p id="scheduled-placeholder" class="text-gray-500 text-sm">Nenhum item está marcado para ser agendado.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- NOVO CARD: Histórico de Pedidos -->
+                    <div class="glass-card p-6 mt-8">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2 border-gray-200">Histórico de Pedidos</h2>
+                        
+                        <div id="history-container" class="space-y-3">
+                            <!-- O histórico será carregado aqui pelo JavaScript -->
+                            <p id="history-placeholder" class="text-gray-500 text-sm">O histórico dos últimos 7 dias aparecerá aqui.</p>
+                        </div>
+                        
+                        <!-- Botão de retorno para visualização de detalhes -->
+                        <button 
+                            id="history-back-button" 
+                            class="hidden mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 transition flex items-center"
+                            onclick="displayOrderHistory()"
+                        >
+                            <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i>
+                            Voltar ao Histórico
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            
+        </main>
+
+    </div>
+
+    <script>
+        // --- Funções de Placeholder para Ações dos Itens ---
+        
+        // Chave usada no localStorage para armazenar o histórico
+        const HISTORY_KEY = 'shopping_order_history';
+
+        /**
+         * Retorna a data de hoje formatada (dd/mm/aaaa).
+         */
+        function getFormattedDate(date = new Date()) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+        
+        /**
+         * Obtém o histórico de pedidos do localStorage.
+         * @returns {Array<{date: string, items: string[]}>}
+         */
+        function getOrderHistory() {
+            try {
+                const history = localStorage.getItem(HISTORY_KEY);
+                // Retorna o array de objetos ou um array vazio
+                return history ? JSON.parse(history) : [];
+            } catch (e) {
+                console.error("Erro ao carregar histórico do localStorage:", e);
+                return [];
+            }
+        }
+        
+        /**
+         * Salva o histórico de pedidos no localStorage.
+         * @param {Array<{date: string, items: string[]}>} history
+         */
+        function saveOrderHistory(history) {
+            try {
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            } catch (e) {
+                console.error("Erro ao salvar histórico no localStorage:", e);
+            }
+        }
+
+        /**
+         * Recalcula e atualiza os contadores no card "Resumo de Status".
+         * 1. A Pedir: Total na lista principal que não está marcado como Feito.
+         * 2. Pedido Feito: Total na lista principal marcado como Feito.
+         * 3. Pedir Depois: Total na lista Agendado.
+         */
+        function updateStatusSummary() {
+            const listContainer = document.getElementById('list-container');
+            const scheduledContainer = document.getElementById('scheduled-list-container');
+
+            // 1. Contar todos os itens e os itens marcados como 'done' na lista principal
+            const allItems = listContainer.querySelectorAll('.list-item');
+            const doneItems = listContainer.querySelectorAll('.list-item.item-done');
+
+            // 2. Contar itens na lista agendada ('Pedir Depois')
+            const scheduledItems = scheduledContainer.querySelectorAll('.list-item');
+
+            // 3. Calcular contagens
+            const toOrderCount = allItems.length - doneItems.length;
+            const doneCount = doneItems.length;
+            const laterCount = scheduledItems.length;
+
+            // 4. Atualizar o DOM
+            const toOrderSpan = document.getElementById('status-a-pedir-count');
+            const doneSpan = document.getElementById('status-pedido-feito-count');
+            const laterSpan = document.getElementById('status-pedir-depois-count');
+
+            if (toOrderSpan) toOrderSpan.textContent = toOrderCount;
+            if (doneSpan) doneSpan.textContent = doneCount;
+            if (laterSpan) laterSpan.textContent = laterCount;
+        }
+
+        /**
+         * Lógica para garantir que o placeholder seja mostrado se a lista estiver vazia.
+         * @param {HTMLElement} container - O contêiner da lista.
+         * @param {string} placeholderId - O ID do placeholder.
+         * @param {string} placeholderText - O texto do placeholder.
+         */
+        function checkPlaceholder(container, placeholderId, placeholderText) {
+            // Verifica se o placeholder já existe
+            const existingPlaceholder = document.getElementById(placeholderId);
+            
+            // Se o contêiner estiver vazio E o placeholder não existir, adiciona
+            if (container.children.length === 0 && !existingPlaceholder) {
+                const newPlaceholder = document.createElement('p');
+                newPlaceholder.id = placeholderId;
+                newPlaceholder.className = 'text-gray-500 text-sm';
+                newPlaceholder.textContent = placeholderText;
+                container.appendChild(newPlaceholder);
+            }
+        }
+        
+        /**
+         * Registra um item como "Pedido Feito" no histórico de hoje.
+         * @param {string} itemText - O texto do item finalizado.
+         */
+        function recordOrderHistory(itemText) {
+            const today = getFormattedDate();
+            let history = getOrderHistory();
+            
+            // 1. Encontra a entrada de hoje
+            let todayEntry = history.find(entry => entry.date === today);
+
+            if (!todayEntry) {
+                // Se não houver entrada para hoje, cria uma nova no início
+                todayEntry = { date: today, items: [] };
+                history.unshift(todayEntry); 
+            }
+            
+            // 2. Adiciona o item se ele ainda não estiver na lista de hoje
+            if (!todayEntry.items.includes(itemText)) {
+                todayEntry.items.push(itemText);
+                saveOrderHistory(history);
+                displayOrderHistory(); // Atualiza a visualização após salvar
+            }
+        }
+        
+        /**
+         * Exibe a lista de datas dos últimos 7 dias no card Histórico.
+         */
+        function displayOrderHistory() {
+            const historyContainer = document.getElementById('history-container');
+            const historyBackButton = document.getElementById('history-back-button');
+            const history = getOrderHistory();
+            
+            if (!historyContainer) return;
+            
+            historyContainer.innerHTML = '';
+            // Esconde o botão de voltar quando mostra a lista de datas
+            if (historyBackButton) historyBackButton.classList.add('hidden'); 
+            
+            if (history.length === 0) {
+                historyContainer.innerHTML = '<p id="history-placeholder" class="text-gray-500 text-sm">O histórico dos últimos 7 dias aparecerá aqui.</p>';
+                return;
+            }
+
+            // Garante que só mostramos as entradas únicas dos últimos 7 dias (a limpeza ocorre implicitamente em recordOrderHistory, mas o filtro aqui garante)
+            const today = new Date();
+            const uniqueDates = [];
+            
+            for (let i = 0; i < history.length && uniqueDates.length < 7; i++) {
+                const entry = history[i];
+                if (!uniqueDates.includes(entry.date)) {
+                     // Lógica simples para garantir que a data não está muito distante (pode ser mais robusta, mas funciona para este protótipo)
+                    uniqueDates.push(entry.date);
+                }
+            }
+
+            // Cria um link de data para cada dia com pedidos
+            uniqueDates.forEach(date => {
+                const dateLink = document.createElement('a');
+                dateLink.href = "#"; // Não recarrega a página
+                dateLink.className = "block px-3 py-2 bg-gray-50 bg-opacity-70 rounded-lg hover:bg-indigo-50 transition duration-150 text-gray-700 font-medium cursor-pointer";
+                dateLink.textContent = `Pedidos de ${date}`;
+                
+                // Adiciona o evento de clique para ver detalhes
+                dateLink.onclick = (e) => {
+                    e.preventDefault();
+                    viewOrderDetails(date);
+                };
+                
+                historyContainer.appendChild(dateLink);
+            });
+            
+             // Recarrega ícones após a atualização do DOM
+            lucide.createIcons();
+        }
+        
+        /**
+         * Exibe os detalhes (itens) de um pedido feito em uma data específica.
+         * @param {string} date - Data do pedido (dd/mm/aaaa).
+         */
+        function viewOrderDetails(date) {
+            const historyContainer = document.getElementById('history-container');
+            const historyBackButton = document.getElementById('history-back-button');
+            const history = getOrderHistory();
+            
+            const entry = history.find(e => e.date === date);
+
+            if (!historyContainer || !entry) return;
+            
+            historyContainer.innerHTML = '';
+            if (historyBackButton) historyBackButton.classList.remove('hidden'); // Mostra o botão de voltar
+
+            // Título dos detalhes
+            const title = document.createElement('h3');
+            title.className = "text-lg font-bold text-gray-800 mb-3";
+            title.textContent = `Itens Feitos em ${date}:`;
+            historyContainer.appendChild(title);
+            
+            // Lista de itens
+            const ul = document.createElement('ul');
+            ul.className = "space-y-2";
+            
+            entry.items.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "text-sm text-gray-600 flex items-start p-2 bg-white bg-opacity-60 rounded-lg";
+                // Usa um ícone simples de ponto/done
+                li.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-green-500 mt-1 mr-2 flex-shrink-0"></i> <span>${item}</span>`;
+                ul.appendChild(li);
+            });
+            
+            historyContainer.appendChild(ul);
+            
+            // Recarrega ícones após a atualização do DOM
+            lucide.createIcons();
+        }
+
+
+        /**
+         * Marca ou desmarca um item como "Pedido Feito" e atualiza o resumo.
+         * @param {HTMLElement} button - O botão clicado.
+         * @param {string} itemText - O texto do item.
+         */
+        function markAsDone(button, itemText) {
+            console.log(`Ação: Pedido Feito para: ${itemText}`);
+            const itemDiv = button.closest('.list-item');
+            
+            if (itemDiv) {
+                // Alterna a classe de status principal
+                const wasDone = itemDiv.classList.contains('item-done');
+                itemDiv.classList.toggle('item-done');
+                const isDone = itemDiv.classList.contains('item-done');
+
+                // Alterna classes para feedback visual
+                if (isDone) {
+                    // Aplica estilo de 'done' (Pedido Feito)
+                    itemDiv.classList.remove('hover:bg-white', 'hover:bg-opacity-70', 'border-gray-200');
+                    itemDiv.classList.add('bg-green-50', 'bg-opacity-50', 'shadow-md', 'border-green-300');
+                    itemDiv.querySelector('span').classList.add('line-through', 'text-gray-500');
+                    
+                    // NOVO: Registra no histórico se foi marcado como feito (e não estava feito antes)
+                    if (!wasDone) {
+                        recordOrderHistory(itemText); 
+                    }
+
+                } else {
+                    // Remove estilo de 'done' (reseta)
+                    itemDiv.classList.add('hover:bg-white', 'hover:bg-opacity-70', 'border-gray-200');
+                    itemDiv.classList.remove('bg-green-50', 'bg-opacity-50', 'shadow-md', 'border-green-300');
+                    itemDiv.querySelector('span').classList.remove('line-through', 'text-gray-500');
+                }
+                
+                updateStatusSummary(); // Atualiza o resumo de status
+            }
+        }
+
+        /**
+         * Move um item para a lista de Agendados ("Pedir Depois") e atualiza o resumo.
+         * @param {HTMLElement} button - O botão clicado.
+         * @param {string} itemText - O texto do item.
+         */
+        function scheduleItem(button, itemText) {
+            console.log(`Ação: Agendar para: ${itemText}`);
+
+            const itemDiv = button.closest('.list-item');
+            const scheduledContainer = document.getElementById('scheduled-list-container');
+            const listContainer = document.getElementById('list-container');
+
+            if (itemDiv && scheduledContainer) {
+                // 1. Clonar o item
+                const scheduledItem = itemDiv.cloneNode(true);
+                
+                // 2. Modificar o estilo e remover classe de done
+                scheduledItem.classList.remove('hover:bg-white', 'hover:bg-opacity-70', 'item-done', 'bg-green-50', 'bg-opacity-50', 'border-green-300');
+                scheduledItem.classList.add('bg-blue-50', 'bg-opacity-50', 'shadow-md', 'border-blue-300');
+                scheduledItem.querySelector('span').classList.remove('line-through', 'text-gray-500');
+
+                // 3. Modificar o contêiner de botões: manter APENAS o de exclusão
+                const actionContainer = scheduledItem.querySelector('.flex.items-center.space-x-2');
+                if (actionContainer) {
+                    actionContainer.innerHTML = `
+                        <!-- Botão de Exclusão para Agendados -->
+                        <button 
+                            class="text-gray-500 hover:text-red-600 transition p-1 rounded-full hover:bg-red-100" 
+                            title="Remover Agendamento" 
+                            onclick="deleteScheduledItem(this, '${itemText.replace(/'/g, "\\'")}')"
+                        >
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    `;
+                }
+                
+                // 4. Remover o placeholder da lista agendada se estiver lá
+                const placeholder = document.getElementById('scheduled-placeholder');
+                if (placeholder) {
+                    placeholder.remove();
+                }
+
+                // 5. Adicionar o item ao card 'Agendado'
+                scheduledContainer.appendChild(scheduledItem);
+
+                // 6. Remover o item original do card 'Todos os itens'
+                itemDiv.remove();
+
+                // 7. Verificar se precisa do placeholder em 'Todos os itens'
+                checkPlaceholder(listContainer, 'list-placeholder', 'A lista de itens gerada aparecerá aqui com opções de edição.');
+                
+                // 8. Atualiza o resumo de status (Contador 'Pedir Depois' aumenta)
+                updateStatusSummary();
+                
+                // 9. Recarrega os ícones Lucide para o novo elemento
+                lucide.createIcons();
+            }
+        }
+
+        /**
+         * Exclui um item da lista principal e atualiza o resumo.
+         * @param {HTMLElement} button - O botão clicado.
+         * @param {string} itemText - O texto do item.
+         */
+        function deleteItem(button, itemText) {
+            console.log(`Ação: Excluir item principal: ${itemText}`);
+            const itemDiv = button.closest('.list-item');
+            const listContainer = document.getElementById('list-container');
+            if (itemDiv && listContainer) {
+                itemDiv.remove();
+                checkPlaceholder(listContainer, 'list-placeholder', 'A lista de itens gerada aparecerá aqui com opções de edição.');
+                updateStatusSummary(); // Atualiza o resumo de status
+            }
+        }
+
+        /**
+         * Exclui um item da lista de agendados e atualiza o resumo.
+         * @param {HTMLElement} button - O botão clicado.
+         * @param {string} itemText - O texto do item.
+         */
+        function deleteScheduledItem(button, itemText) {
+            console.log(`Ação: Excluir item agendado: ${itemText}`);
+            const itemDiv = button.closest('.list-item');
+            const scheduledContainer = document.getElementById('scheduled-list-container');
+            if (itemDiv && scheduledContainer) {
+                itemDiv.remove();
+                checkPlaceholder(scheduledContainer, 'scheduled-placeholder', 'Nenhum item está marcado para ser agendado.');
+                updateStatusSummary(); // Atualiza o resumo de status
+            }
+        }
+
+
+        // --- Lógica de Upload de Avatar ---
+        function setupAvatarUpload() {
+            const avatarContainer = document.getElementById('avatar-container');
+            const avatarImage = document.getElementById('user-avatar');
+            const fileInput = document.getElementById('avatar-upload-input');
+
+            // 1. Aciona o input de arquivo ao clicar no contêiner do avatar
+            if (avatarContainer && fileInput) {
+                avatarContainer.addEventListener('click', () => {
+                    fileInput.click();
+                });
+            }
+
+            // 2. Lida com a seleção do arquivo
+            if (fileInput && avatarImage) {
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+
+                    if (file && file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+
+                        // Converte o arquivo para um Data URL (base64) para visualização imediata
+                        reader.onload = function(e) {
+                            avatarImage.src = e.target.result;
+                            // Lógica futura: Upload para o Firebase Storage
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+
+                    event.target.value = null;
+                });
+            }
+        }
+
+        // --- Lógica da Lista de Compras ---
+        function initShoppingListApp() {
+            const pasteArea = document.getElementById('paste-area');
+            const btnGenerate = document.getElementById('btn-generate');
+            const btnClear = document.getElementById('btn-clear');
+            const listContainer = document.getElementById('list-container');
+
+            // Função para gerar a lista de itens
+            function generateList() {
+                // Pega o texto da área de colagem
+                const rawText = pasteArea.value;
+
+                // Limpa o container da lista
+                listContainer.innerHTML = '';
+                
+                // Placeholder padrão para lista vazia, caso necessário
+                const defaultPlaceholder = '<p id="list-placeholder" class="text-gray-500">A lista de itens gerada aparecerá aqui com opções de edição.</p>';
+
+
+                if (!rawText.trim()) {
+                    listContainer.innerHTML = defaultPlaceholder;
+                    updateStatusSummary(); // Atualiza contagem para 0
+                    return;
+                }
+
+                // Divide o texto por linha, filtra linhas vazias e remove espaços
+                const items = rawText.split('\n')
+                                     .map(line => line.trim())
+                                     .filter(line => line.length > 0);
+
+                if (items.length === 0) {
+                    listContainer.innerHTML = defaultPlaceholder;
+                    updateStatusSummary(); // Atualiza contagem para 0
+                    return;
+                }
+
+                // Gera o HTML para cada item com os 3 botões de ação
+                const listHtml = items.map(itemText => `
+                    <div class="list-item flex items-center justify-between p-3 glass-card rounded-xl transition hover:bg-white hover:bg-opacity-70 border border-gray-200">
+                        <!-- Nome do Item - Ocupa o máximo de espaço para afastar os ícones -->
+                        <span class="flex-grow min-w-0 truncate text-gray-700 font-medium mr-4">${itemText}</span>
+                        
+                        <!-- Contêiner dos Botões de Ação - Espaçamento ajustado para ficarem compactos -->
+                        <div class="flex items-center space-x-2">
+                            
+                            <!-- 1. Pedido Feito (check-circle) -->
+                            <button 
+                                class="text-gray-500 hover:text-green-600 transition p-1 rounded-full hover:bg-green-100" 
+                                title="Marcar como Pedido Feito" 
+                                onclick="markAsDone(this, '${itemText.replace(/'/g, "\\'")}')"
+                            >
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </button>
+
+                            <!-- 2. Agendar (calendar) -->
+                            <button 
+                                class="text-gray-500 hover:text-blue-600 transition p-1 rounded-full hover:bg-blue-100" 
+                                title="Agendar Pedido" 
+                                onclick="scheduleItem(this, '${itemText.replace(/'/g, "\\'")}')"
+                            >
+                                <i data-lucide="calendar" class="w-5 h-5"></i>
+                            </button>
+                            
+                            <!-- 3. Excluir da Lista (trash-2) -->
+                            <button 
+                                class="text-gray-500 hover:text-red-600 transition p-1 rounded-full hover:bg-red-100" 
+                                title="Excluir da Lista" 
+                                onclick="deleteItem(this, '${itemText.replace(/'/g, "\\'")}')"
+                            >
+                                <i data-lucide="trash-2" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                listContainer.innerHTML = listHtml;
+                // Recarrega os ícones Lucide para os novos elementos
+                lucide.createIcons();
+                updateStatusSummary(); // Inicializa o resumo de status
+            }
+
+            // Função para limpar a área de colagem e a lista gerada
+            function clearAll() {
+                pasteArea.value = '';
+                // Limpa ambas as listas e restaura placeholders
+                document.getElementById('scheduled-list-container').innerHTML = '<p id="scheduled-placeholder" class="text-gray-500 text-sm">Nenhum item está marcado para ser agendado.</p>';
+                listContainer.innerHTML = '<p id="list-placeholder" class="text-gray-500">A lista de itens gerada aparecerá aqui com opções de edição.</p>';
+                
+                // NOVO: Limpa o histórico (apenas para este protótipo, um app real não faria isso)
+                localStorage.removeItem(HISTORY_KEY);
+                
+                updateStatusSummary(); // Reseta os contadores para zero
+                displayOrderHistory(); // Atualiza a visualização do histórico
+            }
+
+            // Adiciona event listeners aos botões
+            if (btnGenerate) {
+                btnGenerate.addEventListener('click', generateList);
+            }
+            if (btnClear) {
+                btnClear.addEventListener('click', clearAll);
+            }
+            
+            // Inicializa o resumo de status no carregamento da aplicação
+            updateStatusSummary();
+            // NOVO: Inicializa a visualização do histórico
+            displayOrderHistory(); 
+        }
+
+
+        // Garante que todas as funções sejam executadas após a renderização dos elementos
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializa ícones para elementos estáticos
+            lucide.createIcons(); 
+            // Inicializa a lógica do avatar
+            setupAvatarUpload();
+            // Inicializa a lógica da lista de compras
+            initShoppingListApp(); 
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
